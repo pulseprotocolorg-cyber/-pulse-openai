@@ -1,16 +1,14 @@
-# pulse-openai
+# PULSE-OpenAI
 
-OpenAI adapter for [PULSE Protocol](https://github.com/pulseprotocolorg-cyber/pulse-python).
+**OpenAI adapter for PULSE Protocol — talk to GPT with semantic messages.**
 
-Send PULSE semantic messages, get AI responses. Zero OpenAI boilerplate.
+Send PULSE semantic messages, get AI responses. Zero OpenAI boilerplate. Same code works with Anthropic, Binance, Bybit — just change one line.
 
-## Install
+## Quick Start
 
 ```bash
 pip install pulse-openai
 ```
-
-## Quick Start
 
 ```python
 from pulse import PulseMessage
@@ -25,19 +23,22 @@ msg = PulseMessage(
 )
 response = adapter.send(msg)
 print(response.content["parameters"]["result"])
-
-# Analyze sentiment
-msg = PulseMessage(
-    action="ACT.ANALYZE.SENTIMENT",
-    parameters={"text": "I love this product!"}
-)
-response = adapter.send(msg)
-print(response.content["parameters"]["result"])
 ```
+
+## Switch Providers in One Line
+
+```python
+# from pulse_openai import OpenAIAdapter as Adapter
+from pulse_anthropic import AnthropicAdapter as Adapter
+
+adapter = Adapter(api_key="...")
+```
+
+Your code stays exactly the same. Only the import changes.
 
 ## Supported Actions
 
-| PULSE Action | What it does | Default Model |
+| PULSE Action | What It Does | Default Model |
 |---|---|---|
 | `ACT.QUERY.DATA` | Ask a question | gpt-4o-mini |
 | `ACT.CREATE.TEXT` | Generate text | gpt-4o |
@@ -46,34 +47,72 @@ print(response.content["parameters"]["result"])
 | `ACT.TRANSFORM.TRANSLATE` | Translate text | gpt-4o-mini |
 | `ACT.TRANSFORM.SUMMARIZE` | Summarize text | gpt-4o-mini |
 
+## Examples
+
+### Analyze sentiment
+
+```python
+msg = PulseMessage(
+    action="ACT.ANALYZE.SENTIMENT",
+    parameters={"text": "I love this product!"}
+)
+response = adapter.send(msg)
+```
+
+### Generate text with custom model
+
+```python
+msg = PulseMessage(
+    action="ACT.CREATE.TEXT",
+    parameters={
+        "text": "Write a haiku about AI",
+        "model": "gpt-4o",
+        "temperature": 0.9,
+        "max_tokens": 500,
+    }
+)
+response = adapter.send(msg)
+```
+
+### Translate text
+
+```python
+msg = PulseMessage(
+    action="ACT.TRANSFORM.TRANSLATE",
+    parameters={"text": "Hello, world!", "target_language": "Spanish"}
+)
+response = adapter.send(msg)
+```
+
 ## Parameters
 
-```python
-# Override model
-parameters={"query": "...", "model": "gpt-4o"}
+| Parameter | Description | Default |
+|---|---|---|
+| `model` | Override the default model | per-action |
+| `temperature` | Creativity (0.0 - 2.0) | 0.7 |
+| `max_tokens` | Max response length | 1000 |
+| `system_prompt` | Custom system instruction | per-action |
+| `target_language` | For translation action | required |
 
-# Set temperature
-parameters={"query": "...", "temperature": 0.9}
+## Testing
 
-# Limit tokens
-parameters={"query": "...", "max_tokens": 500}
-
-# Custom system prompt
-parameters={"text": "...", "system_prompt": "You are a helpful assistant."}
-
-# Translation target
-parameters={"text": "Hello!", "target_language": "Spanish"}
+```bash
+pytest tests/ -q  # All tests mocked, no API key needed
 ```
 
-## Why?
+## PULSE Ecosystem
 
-Your code speaks PULSE. Today it uses OpenAI. Tomorrow you swap in `pulse-anthropic` or `pulse-local` — zero code changes.
-
-```python
-# adapter = OpenAIAdapter(api_key="sk-...")
-adapter = AnthropicAdapter(api_key="sk-ant-...")  # Same code works
-```
+| Package | Provider | Install |
+|---|---|---|
+| [pulse-protocol](https://pypi.org/project/pulse-protocol/) | Core | `pip install pulse-protocol` |
+| **pulse-openai** | **OpenAI** | `pip install pulse-openai` |
+| [pulse-anthropic](https://pypi.org/project/pulse-anthropic/) | Anthropic | `pip install pulse-anthropic` |
+| [pulse-binance](https://pypi.org/project/pulse-binance/) | Binance | `pip install pulse-binance` |
+| [pulse-bybit](https://pypi.org/project/pulse-bybit/) | Bybit | `pip install pulse-bybit` |
+| [pulse-kraken](https://pypi.org/project/pulse-kraken/) | Kraken | `pip install pulse-kraken` |
+| [pulse-okx](https://pypi.org/project/pulse-okx/) | OKX | `pip install pulse-okx` |
+| [pulse-gateway](https://pypi.org/project/pulse-gateway/) | Gateway | `pip install pulse-gateway` |
 
 ## License
 
-Apache 2.0
+Apache 2.0 — open source, free forever.
