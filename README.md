@@ -1,5 +1,9 @@
 # PULSE-OpenAI
 
+[![PyPI version](https://badge.fury.io/py/pulse-openai.svg)](https://pypi.org/project/pulse-openai/)
+[![PyPI downloads](https://img.shields.io/pypi/dm/pulse-openai.svg)](https://pypi.org/project/pulse-openai/)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+
 **OpenAI adapter for PULSE Protocol — talk to GPT with semantic messages.**
 
 Send PULSE semantic messages, get AI responses. Zero OpenAI boilerplate. Same code works with Anthropic, Binance, Bybit — just change one line.
